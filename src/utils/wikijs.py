@@ -11,7 +11,7 @@ truststore.inject_into_ssl()
 
 def upload_image_to_wiki(session: Session, config: dict[str, str], image_path: Path) -> None:
     """Upload the image to WikiJS."""
-    headers = {'Authorization': f'Bearer {config["wiki_api_key"]}'}
+    headers = {'Authorization': f'Bearer {config["wikijs_api_key"]}'}
     folder_id = resolve_asset_dir(session, config)
     with open(image_path, 'rb') as f:
         files = (
@@ -28,10 +28,10 @@ def upload_image_to_wiki(session: Session, config: dict[str, str], image_path: P
                 ),
             ),
         )
-        upload: Response = session.post(f'{config["wiki_url"]}/u', headers=headers, files=files)
+        upload: Response = session.post(f'{config["wikijs_url"]}/u', headers=headers, files=files)
         upload.raise_for_status()
         print(
-            f'Image uploaded at the following path: \n  {config["wiki_url"]}{config["image_dir_path"]}/{image_path.name}'
+            f'Image uploaded at the following path: \n  {config["wikijs_url"]}{config["image_dir_path"]}/{image_path.name}'
         )
 
 
@@ -92,9 +92,9 @@ def create_markdown_page_in_wiki(
     }
 
     res: Response = session.post(
-        f'{config["wiki_url"]}/graphql',
+        f'{config["wikijs_url"]}/graphql',
         headers={
-            'Authorization': f'Bearer {config["wiki_api_key"]}',
+            'Authorization': f'Bearer {config["wikijs_api_key"]}',
             'Content-Type': 'application/json',
         },
         json=payload,
@@ -107,7 +107,7 @@ def create_markdown_page_in_wiki(
         id: str = res.json()['data']['pages']['create']['page']['id']
         page_path: str = res.json()['data']['pages']['create']['page']['path']
         print(
-            f'Page created with ID {id} at the following path.\n  {config["wiki_url"]}/en/{page_path}'
+            f'Page created with ID {id} at the following path.\n  {config["wikijs_url"]}/en/{page_path}'
         )
 
 
@@ -127,9 +127,9 @@ def resolve_asset_dir(session: Session, config: dict[str, str]) -> int:
     for part in config['image_dir_path'].strip('/').split('/'):
         payload: dict = {'query': asset_query, 'variables': {'parent': parent}}
         res: Response = session.post(
-            f'{config["wiki_url"]}/graphql',
+            f'{config["wikijs_url"]}/graphql',
             headers={
-                'Authorization': f'Bearer {config["wiki_api_key"]}',
+                'Authorization': f'Bearer {config["wikijs_api_key"]}',
                 'Content-Type': 'application/json',
             },
             json=payload,

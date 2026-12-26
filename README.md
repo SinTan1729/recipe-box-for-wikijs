@@ -30,8 +30,8 @@ The config file is read from `.config/recipe_box/recipe_box.json`. Here's an exa
 ```json
 {
   "recipe_box": "~/Documents/recipe_box",
-  "wiki_url": "https://wiki.example.com",
-  "wiki_api_key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "wikijs_url": "https://wiki.example.com",
+  "wikijs_api_key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "custom_css_file": "~/.config/recipe_box/custom.css",
   "tags": ["public", "cooking", "food", "recipe"],
   "image_dir_path": "/images/recipe",
