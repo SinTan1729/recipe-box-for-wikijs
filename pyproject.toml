@@ -1,22 +1,28 @@
 [project]
 name = "recipe-box-for-wikijs"
-authors = [{ name = "Sayantan Santra", email = "sayantan.santra689@gmail.com" }]
-license = "MIT"
-classifiers = ["Programming Language :: Python :: 3"]
 version = "1.5.0"
 description = " Make WikiJS pages from recipes."
 readme = "README.md"
-keywords = ["recipe", "food", "recipe-box"]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Sayantan Santra", email = "sayantan.santra689@gmail.com" }]
+keywords = ["food", "recipe", "recipe-box"]
+classifiers = ["Programming Language :: Python :: 3"]
 dependencies = [
-    "recipe-scrapers>=15.11.0",
-    "requests>=2.32.5",
-    "httpx[http2]>=0.28.1",
-    "truststore>=0.10.4",
-    "dependency>=0.0.3",
-    "prompt-toolkit>=3.0.52",
-    "pillow>=13.0.0",
+  "dependency>=0.0.3",
+  "httpx[http2]>=0.28.1",
+  "pillow>=13.0.0",
+  "prompt-toolkit>=3.0.52",
+  "recipe-scrapers>=15.14.0",
+  "requests>=2.32.5",
+  "truststore>=0.10.4",
 ]
+
+[project.urls]
+homepage = "https://github.com/SinTan1729/recipe-box-for-wikijs"
+
+[project.scripts]
+recipe_box = "recipe_box:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -27,9 +33,3 @@ only-include = ["src"]
 
 [tool.hatch.build.targets.wheel.sources]
 "src" = ""
-
-[project.scripts]
-recipe_box = "recipe_box:main"
-
-[project.urls]
-homepage = "https://github.com/SinTan1729/recipe-box-for-wikijs"
