@@ -34,7 +34,9 @@ The config file is read from `.config/recipe_box/recipe_box.json`. Here's an exa
   "wiki_api_key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "custom_css_file": "~/.config/recipe_box/custom.css",
   "tags": ["public", "cooking", "food", "recipe"],
-  "image_dir_path": "/images/recipe"
+  "image_dir_path": "/images/recipe",
+  "mtls_cert_path": "/full/cert/file/path.crt",
+  "mtls_key_path": "/full/key/file/path.crt"
 }
 ```
 
