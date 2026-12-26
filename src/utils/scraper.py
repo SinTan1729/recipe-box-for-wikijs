@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 from pathlib import Path
 
 import httpx
@@ -100,7 +101,20 @@ def process_recipe(
     )
     if answer == 'y':
         session = requests.sessions.Session()
-        session.cert = (config['mtls_cert_path'], config['mtls_key_path'])
+        try:
+            cert, key = config['mtls_cert_path'], config['mtls_key_path']
+            if (
+                cert == ''
+                or key == ''
+                or not (os.path.getsize(cert) > 0 and os.path.getsize(key) > 0)
+            ):
+                raise OSError("Files don't exist.")
+            session.cert = (cert, key)
+        except KeyError:
+            pass
+        except OSError:
+            print('Error: Given mTLS cert files must exist on disk.')
+            sys.exit(3)
         upload_image_to_wiki(session, config, image_path)
         create_markdown_page_in_wiki(session, config, Path(path), title.removesuffix(' recipe'))
     else:
